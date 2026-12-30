@@ -1,6 +1,6 @@
 # Application architecture patterns
 
-One small REST API for vehicles, built three times with Spring Boot: with plain layers, as a hexagon and as an onion. The features are the same, so you can
+One small REST API for vehicles, built three times with Spring Boot 4: with plain layers, as a hexagon and as an onion. The features are the same, so you can
 compare only the structure.
 
 | Project | Style | Where the business rules live | What the domain knows |
