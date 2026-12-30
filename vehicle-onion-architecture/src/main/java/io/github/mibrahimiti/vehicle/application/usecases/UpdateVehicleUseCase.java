@@ -1,0 +1,30 @@
+package io.github.mibrahimiti.vehicle.application.usecases;
+
+import io.github.mibrahimiti.vehicle.domain.exception.VehicleNotFoundException;
+import io.github.mibrahimiti.vehicle.domain.models.Vehicle;
+import io.github.mibrahimiti.vehicle.domain.models.VehicleId;
+import io.github.mibrahimiti.vehicle.domain.repositories.VehicleRepository;
+import io.github.mibrahimiti.vehicle.domain.services.VehicleService;
+
+public class UpdateVehicleUseCase {
+  private final VehicleRepository vehicleRepository;
+  private final VehicleService vehicleService;
+
+  public UpdateVehicleUseCase(VehicleRepository vehicleRepository, VehicleService vehicleService) {
+    this.vehicleRepository = vehicleRepository;
+    this.vehicleService = vehicleService;
+  }
+
+  public void update(VehicleId vehicleId, Vehicle vehicle) {
+    vehicleService.validate(vehicleId);
+    vehicleService.validate(vehicle);
+
+    Vehicle existingVehicle = vehicleRepository.findById(vehicleId)
+        .orElseThrow(() -> new VehicleNotFoundException(vehicleId));
+
+    existingVehicle.updateDetails(vehicle.getBodyType(), vehicle.getMake(), vehicle.getModel());
+    existingVehicle.setActive(vehicle.isActive());
+
+    vehicleRepository.save(existingVehicle);
+  }
+}

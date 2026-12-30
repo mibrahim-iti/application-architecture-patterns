@@ -1,0 +1,28 @@
+package io.github.mibrahimiti.vehicle.adapters.inbound.http.dto.request;
+
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
+
+import io.github.mibrahimiti.vehicle.domain.model.Vehicle;
+import io.github.mibrahimiti.vehicle.domain.model.VehicleBuilder;
+
+public record UpdateVehicleRequest(
+    @NotBlank @Pattern(regexp = "^[A-HJ-NPR-Z0-9]{17}$") String chassis,
+    @NotBlank @Size(max = 100) String make,
+    @Min(value = 1900) int model,
+    @NotBlank @Pattern(regexp = "^(CONVERTIBLE|COUPE|HATCHBACK|SEDAN|SUV|TRUCK|VAN)$") String bodyType,
+    @NotNull Boolean active) {
+
+  public Vehicle toDomain() {
+    return VehicleBuilder.builder()
+        .chassis(chassis)
+        .make(make)
+        .model(model)
+        .bodyType(bodyType)
+        .active(active)
+        .build();
+  }
+}
