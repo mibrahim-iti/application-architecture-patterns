@@ -18,6 +18,13 @@
   <name>Application architecture patterns</name>
   <description>One small REST API, built three times: plain layers, hexagonal and onion</description>
 
+  <licenses>
+    <license>
+      <name>Apache-2.0</name>
+      <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+    </license>
+  </licenses>
+
   <modules>
     <module>vehicle-non-hexagonal-architecture</module>
     <module>vehicle-hexagonal-architecture</module>

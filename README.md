@@ -74,3 +74,7 @@ are worth it.
 - `ArchitectureTest` checks the rules of each style with [ArchUnit](https://www.archunit.org). An import of JPA in a domain class fails the build
 - `VehicleApiTest` sends the same requests to all three. Only the list and the type of the year differ: the plain project returns a simple list and the year as
   text
+
+## License
+
+The code is free to use under the [Apache License 2.0](LICENSE).
